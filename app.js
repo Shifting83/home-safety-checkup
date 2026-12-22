@@ -1,4 +1,5 @@
 import { checks, stages } from './checks.js';
+import { checkConnection } from './automatic.js';
 import { guides } from './guides.js';
 
 const byId = id => document.getElementById(id);
@@ -67,24 +68,6 @@ function renderSidebar(current) {
   }));
 }
 
-async function runConnection(control, result) {
-  if (location.protocol === 'file:') {
-    result.textContent = 'This copy is open as a local file. Open the hosted checkup to test a website connection.';
-    return;
-  }
-  control.disabled = true;
-  result.textContent = 'Checking…';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 7000);
-  let reachable;
-  try {
-    const response = await fetch('./index.html', {cache:'no-store', signal:controller.signal});
-    reachable = response.ok ? 'This site answered.' : 'This site returned an error.';
-  } catch { reachable = 'Could not confirm a response from this site.'; }
-  finally { clearTimeout(timeout); control.disabled = false; }
-  const https = location.protocol === 'https:' ? 'This page uses HTTPS.' : 'This page uses HTTP.';
-  result.textContent = https + ' ' + reachable;
-}
 function renderHelp(id) {
   const details = document.createElement('details');
   details.className = 'howto';
@@ -113,10 +96,13 @@ function renderCard(check) {
   box.innerHTML = '<article class="card"><div class="cardhead"><span class="tag">' + stages[check.stage].name + '</span><span>Check ' + (index + 1) + ' of ' + checks.length + '</span></div><h2>' + check.title + '</h2><h3 class="why-title">Why this matters</h3><p class="why">' + check.why + '</p><ol class="instructions">' + check.steps.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="tool"></div><div class="finish"><strong>How you’ll know</strong><p>' + check.done + '</p></div><div id="actions"></div></article><div id="under"></div>';
   byId('tool').before(renderHelp(check.id));
   if (check.tool === 'connection') {
-    const result = document.createElement('p');
-    result.setAttribute('role','status');
-    const control = button('Run connection check','outline',() => runConnection(control, result));
-    byId('tool').append(control, result);
+    const control = button('View connection results', 'outline', () => {
+      const panel = byId('auto-panel');
+      panel.open = true;
+      panel.querySelector('summary').focus();
+      checkConnection();
+    });
+    byId('tool').append(control);
   }
   byId('actions').append(
     button('Mark done & continue', 'primary', () => mark(check, 'done')),

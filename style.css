@@ -29,3 +29,14 @@
   margin: 16px 0 4px;
   color: var(--ink);
 }
+
+.auto-panel {background: white; border: 1px solid var(--line); border-radius: 12px; margin: 18px 0 0;}
+.auto-panel summary {padding: 14px 18px; cursor: pointer; font-weight: 650;}
+.auto-panel summary small {color: var(--muted); margin-left: 8px; font-weight: 450;}
+.auto-body {padding: 0 18px 18px; max-width: 760px; line-height: 1.5;}
+.auto-body h2 {font-size: 1.15rem; margin: 18px 0 6px;}
+.auto-body dt,.auto-body h3 {font-weight: 650; font-size: 1rem;}
+.auto-body dd {margin: 0 0 10px;}
+.auto-body section {padding: 14px 0; border-top: 1px solid var(--line); margin-top: 10px;}
+.auto-body button {margin-top: 6px;}
+.auto-body [role=status]:not(:empty) {margin-top: 8px; color: var(--ink);}

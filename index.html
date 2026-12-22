@@ -12,6 +12,19 @@
   <header><div class="wrap top"><span class="brand"><i aria-hidden="true">⌂</i>Homecheck</span><button id="privacy" class="quiet">Privacy</button></div></header>
   <main class="wrap">
     <section class="intro"><div><h1>Your home security checkup</h1><p>Work through one check at a time. Skip anything and come back to it later.</p></div><div class="house" aria-hidden="true"><i></i><b></b><span></span></div></section>
+    <details class="auto-panel" id="auto-panel">
+      <summary>Automatic checks <small>View results</small></summary>
+      <div class="auto-body">
+        <h2>This browser and connection</h2>
+        <dl aria-live="polite"><dt>Page protection</dt><dd id="protocol-result">Waiting…</dd><dt>Site reachability</dt><dd id="reach-result">Waiting…</dd><dt>Device clock</dt><dd id="clock-result">Waiting…</dd></dl>
+        <button class="outline" id="refresh-local">Check again</button> <span id="local-status" role="status"></span>
+        <h2>Optional internet checks</h2><p>Each button contacts the named service, which can see your public internet address. Results describe the connection you’re using, including any VPN or mobile network.</p>
+        <section><h3>Browser updates</h3><p>Compare the major version with Google or Mozilla’s published stable release.</p><button class="outline" id="browser-check">Compare browser version</button><p role="status" id="browser-result"></p></section>
+        <section><h3>Malware-site filtering</h3><p>Try Cloudflare’s harmless test address to see how this browser handles it.</p><button class="outline" id="filter-check">Try filter test</button><p role="status" id="filter-result"></p></section>
+        <section><h3>Public exposure record</h3><p>ipify identifies this connection’s public IPv4 address. Shodan looks up past observations for that address. If you use a VPN, the record may describe its exit server.</p><button class="outline" id="exposure-check">Look up my connection</button><p role="status" id="exposure-result"></p></section>
+        <p>Router settings, backups, and account protection still need your confirmation on the guided cards.</p>
+      </div>
+    </details>
     <div class="layout">
       <aside><h2>Your progress</h2><p id="count"></p><progress id="progress" aria-label="Completed checks"></progress><ol id="stages"></ol><button id="overview" class="outline">View all checks</button></aside>
       <section id="workspace" aria-label="Checkup cards" tabindex="-1"></section>
@@ -19,6 +32,6 @@
     <noscript>Enable JavaScript to use the guided cards and save your progress in this browser.</noscript>
   </main>
   <p id="announcement" class="sr" role="status"></p>
-  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. The optional connection check requests this same page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
+  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. Automatic connection and clock checks request this same page once on arrival and when you retry. Optional lookups contact Google or Mozilla, Cloudflare, or ipify and Shodan only when selected. Homecheck keeps those results only in the open page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
 </body>
 </html>

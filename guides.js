@@ -29,7 +29,7 @@ export const guides = {
     {title:'Identify one device first', text:'Open the device list in your router app. Start with your own phone. Compare the Wi-Fi address shown in its network settings with the entry in the list, then give that entry a recognizable name if your app allows it.', label:'Find connected devices on Nest Wifi', url:'https://support.google.com/googlehome/answer/6263633?hl=en'}
   ],
   connection: [
-    {title:'Read the two results', text:'Select Run connection check on this card. “This page uses HTTPS” describes the connection to this page. “This site answered” means this browser could reach it again. In Chrome, select the icon beside the web address to inspect the connection yourself.', label:'See Chrome’s connection symbols', url:'https://support.google.com/chrome/answer/95617?hl=en'}
+    {title:'Read the two results', text:'Select View connection results on this card. Page protection shows how you reached this site. Site reachability tells you whether this site answered a fresh request. In Chrome, select the icon beside the web address to inspect the connection yourself.', label:'See Chrome’s connection symbols', url:'https://support.google.com/chrome/answer/95617?hl=en'}
   ],
   sharing: [
     {title:'Review remote management', text:'Look for Remote Management or Web Access from WAN in your router’s administration settings. WAN means the internet side of the router. Use the guide to locate the switch and read its current setting. Leave it off if you have no reason to enable it.', label:'Locate the remote-access setting on ASUS routers', url:'https://www.asus.com/support/faq/1000926/'}

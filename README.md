@@ -8,7 +8,7 @@ Each card explains why the check matters, gives practical steps, and describes w
 
 ## Privacy and scope
 
-Progress is saved in local storage on the current browser. There are no accounts, analytics, external fonts, third-party scripts, or background tests. The optional connection check reports the page protocol and makes a request to the same site. It does not assess other devices, incoming connections, or overall network security. External references open on request.
+Progress is saved in local storage on the current browser. There are no accounts, analytics, external fonts, or third-party scripts. On arrival the page checks its protocol, reachability, and clock agreement with a same-origin HEAD request. The expandable Automatic checks panel offers separate user-triggered checks for browser major version (Google or Mozilla), a harmless filtering test (Cloudflare), and historical public-address records (ipify and Shodan InternetDB). External results stay in page memory. It does not assess other devices, incoming connections, or overall network security. External references open on request.
 
 ## Run locally
 
