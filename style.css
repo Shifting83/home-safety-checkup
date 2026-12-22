@@ -22,3 +22,10 @@
 .howto h3 { font-size: 1rem; }
 .howto p { margin: 4px 0 2px; }
 .howto a { display: inline-block; padding: 8px 0; }
+
+.why-title {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 16px 0 4px;
+  color: var(--ink);
+}

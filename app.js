@@ -110,7 +110,7 @@ function renderHelp(id) {
 function renderCard(check) {
   const box = byId('workspace');
   const index = checks.indexOf(check);
-  box.innerHTML = '<article class="card"><div class="cardhead"><span class="tag">' + stages[check.stage].name + '</span><span>Check ' + (index + 1) + ' of ' + checks.length + '</span></div><h2>' + check.title + '</h2><p class="why">' + check.why + '</p><ol class="instructions">' + check.steps.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="tool"></div><div class="finish"><strong>How you’ll know</strong><p>' + check.done + '</p></div><div id="actions"></div></article><div id="under"></div>';
+  box.innerHTML = '<article class="card"><div class="cardhead"><span class="tag">' + stages[check.stage].name + '</span><span>Check ' + (index + 1) + ' of ' + checks.length + '</span></div><h2>' + check.title + '</h2><h3 class="why-title">Why this matters</h3><p class="why">' + check.why + '</p><ol class="instructions">' + check.steps.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="tool"></div><div class="finish"><strong>How you’ll know</strong><p>' + check.done + '</p></div><div id="actions"></div></article><div id="under"></div>';
   byId('tool').before(renderHelp(check.id));
   if (check.tool === 'connection') {
     const result = document.createElement('p');
