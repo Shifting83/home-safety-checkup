@@ -32,27 +32,14 @@ async function email(value) {
     {...options, signal: AbortSignal.timeout(10000)});
   if (!response.ok && response.status !== 404) throw Error();
   const data = await response.json();
-  if (data.Error === 'Not found') return {text:'No match in XposedOrNot’s records. Its list covers known breaches only.'};
+  if (data.Error === 'Not found') return {text:'No match in XposedOrNot’s records. Its list covers known breaches only. Keep a unique password on your email account and turn on two-step verification.'};
   if (!response.ok || !Array.isArray(data.breaches)) throw Error();
   const names = data.breaches.flat();
   if (!names.length || !names.every(name => typeof name === 'string' && name.length)) throw Error();
-  return {warning:true, text:'Found in known breach records, including ' + names.slice(0,3).join(', ') + '. Change any reused passwords and turn on two-step verification.'};
+  return {warning: true, breachNames: names};
 }
 
-async function password(value) {
-  const bytes = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(value));
-  const hash = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2,'0')).join('').toUpperCase();
-  const response = await fetch('https://api.pwnedpasswords.com/range/' + hash.slice(0,5),
-    {...options, headers:{'Add-Padding':'true'}, signal: AbortSignal.timeout(10000)});
-  if (!response.ok) throw Error();
-  const rows = (await response.text()).trim().split(/\r?\n/);
-  if (!rows.every(row => /^[A-F0-9]{35}:\d+$/i.test(row))) throw Error();
-  const found = rows.some(row => row.slice(0,35).toUpperCase() === hash.slice(5) && Number(row.slice(36)) > 0);
-  return found ? {warning:true, text:'This password appears in known leaks. Replace it everywhere you use it.'}
-    : {text:'No match in known leaks. Choose a long, unique password even when there is no match.'};
-}
-
-for (const [id, check] of Object.entries({site:website, email, password})) {
+for (const [id, check] of Object.entries({site:website, email})) {
   const form = document.getElementById(id + '-lookup');
   const input = form.querySelector('input');
   const buttons = form.querySelectorAll('button');
@@ -67,9 +54,7 @@ for (const [id, check] of Object.entries({site:website, email, password})) {
     result.classList.remove('attention-result', 'clear-result');
     result.textContent = 'Checking…';
     try {
-      const pending = check(input.value);
-      if (id === 'password') input.value = '';
-      const answer = await pending;
+      const answer = await check(input.value);
       result.classList.toggle('attention-result', !!answer.warning);
       if (answer.clearDomain) {
         const heading = document.createElement('strong');
@@ -79,6 +64,10 @@ for (const [id, check] of Object.entries({site:website, email, password})) {
         guide.textContent = 'Follow safe browsing practices';
         result.classList.add('clear-result');
         result.replaceChildren(heading, answer.text + ' ', guide);
+      } else if (answer.breachNames) {
+        const help = document.getElementById('breach-help').content.cloneNode(true);
+        help.querySelector('[data-breach-names]').textContent = 'Records include ' + answer.breachNames.slice(0, 3).join(', ') + '.';
+        result.replaceChildren(help);
       } else {
         result.textContent = answer.text;
       }

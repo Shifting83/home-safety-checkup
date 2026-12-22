@@ -130,3 +130,9 @@
   .top { height: auto; min-height: 68px; flex-wrap: wrap; padding-block: 8px; gap: 4px 12px; }
   .top nav { display: flex; flex-wrap: wrap; align-items: center; }
 }
+
+#email-lookup [role=status] { font-size: .93rem; line-height: 1.5; overflow-wrap: anywhere; }
+#email-lookup .attention-result p { margin-top: 8px; color: inherit; }
+#email-lookup .attention-result ol { margin: 12px 0; padding-left: 22px; }
+#email-lookup .attention-result li + li { margin-top: 8px; }
+.trust-grid { align-items: start; }

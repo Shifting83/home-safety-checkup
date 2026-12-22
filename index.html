@@ -47,7 +47,7 @@
       </details>
     </section>
     <section class="trust" aria-labelledby="trust-title">
-      <h2 id="trust-title">Check a website, email or password</h2>
+      <h2 id="trust-title">Check a website or email address</h2>
       <div class="trust-grid">
         <form id="site-lookup">
           <h3><label for="trust-site">Is this website flagged?</label></h3>
@@ -61,14 +61,18 @@
           <p id="email-info">Checking sends your email address to XposedOrNot to look for it in known data breaches.</p>
           <input id="trust-email" type="email" placeholder="you@example.com" aria-describedby="email-info" autocomplete="off" required>
           <button class="outline" type="submit" disabled>Check email</button>
-          <p role="status"></p>
-        </form>
-        <form id="password-lookup" autocomplete="off">
-          <h3><label for="trust-password">Has this password leaked?</label></h3>
-          <p id="password-info">Your password stays in this browser. Only the first five characters of its digital fingerprint go to Have I Been Pwned. Homecheck saves nothing you enter.</p>
-          <input id="trust-password" type="password" aria-describedby="password-info" autocomplete="off" spellcheck="false" required>
-          <button class="outline" type="submit" disabled>Check password</button>
-          <p role="status"></p>
+          <div role="status" aria-atomic="true"></div>
+          <template id="breach-help">
+            <strong>Your email address appeared in a known breach.</strong>
+            <p>The records show that your address was exposed. Your inbox could still be secure.</p>
+            <p data-breach-names></p>
+            <ol>
+              <li><b>Start with a service you recognize.</b> Open its app or your saved bookmark. If you still use the password you had there at the time, or you’re unsure, change it in the account’s security settings.</li>
+              <li><b>Check where else you used that password.</b> If your email account uses it too, change that one first. Give each account its own password.</li>
+              <li><b>Protect your inbox.</b> In your email account’s security settings, turn on <a href="./glossary.html#two-step">two-step verification</a> and review recent sign-ins.</li>
+            </ol>
+            <p>Some records have unfamiliar names. You can skip those names and start with your email account. If you see sign-ins you don’t recognize, follow the <a href="https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account">FTC’s account recovery steps</a>.</p>
+          </template>
         </form>
       </div>
     </section>
@@ -79,6 +83,6 @@
     <noscript>Enable JavaScript to use the guided cards and save your progress in this browser.</noscript>
   </main>
   <p id="announcement" class="sr" role="status"></p>
-  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. Automatic connection and clock checks request this same page once on arrival and when you retry. Optional lookups contact Google or Mozilla, Cloudflare, or ipify and Shodan only when selected. The website, email and password forms contact their named providers only when submitted. Homecheck keeps those results only in the open page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
+  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. Automatic connection and clock checks request this same page once on arrival and when you retry. Optional lookups contact Google or Mozilla, Cloudflare, or ipify and Shodan only when selected. The website and email forms contact their named providers only when submitted. Homecheck keeps those results only in the open page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
 </body>
 </html>
