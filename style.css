@@ -89,6 +89,17 @@
 .glossary dt { color: var(--ink); font-weight: 700; }
 .glossary dd { margin: 4px 0 0; line-height: 1.55; }
 
+.practice-list dt {
+  margin-bottom: 14px;
+  color: #173f37;
+  font: 600 clamp(1.25rem, 3vw, 1.5rem)/1.4 Georgia, serif;
+  text-decoration: underline;
+  text-decoration-color: #779777;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}
+.practice-list dd + dd { margin-top: 10px; }
+
 .top .brand { color: inherit; text-decoration: none; }
 .top .brand:hover { text-decoration: underline; }
 
