@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#163e38">
   <meta name="description" content="A guided home security checkup. Work through accounts, Wi-Fi, backups, and remote access one card at a time.">
   <title>Homecheck · Your home security checkup</title>
-  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script><script type="module" src="./lookups.js"></script>
 </head>
 <body>
   <a class="skiplink" href="#workspace">Skip to current step</a>
@@ -46,6 +46,32 @@
         </div>
       </details>
     </section>
+    <section class="trust" aria-labelledby="trust-title">
+      <h2 id="trust-title">Check a website, email or password</h2>
+      <div class="trust-grid">
+        <form id="site-lookup">
+          <h3><label for="trust-site">Is this website flagged?</label></h3>
+          <p id="site-info">Paste a link or domain. Only the domain goes to Cloudflare’s malware and phishing filter. Homecheck never visits the link.</p>
+          <input id="trust-site" type="text" inputmode="url" placeholder="example.com" aria-describedby="site-info" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <div><button class="outline" type="submit" disabled>Check website</button> <button id="test-site" class="quiet" type="button" disabled>Try a harmless test</button></div>
+          <p role="status"></p>
+        </form>
+        <form id="email-lookup">
+          <h3><label for="trust-email">Has my email appeared in a breach?</label></h3>
+          <p id="email-info">Checking sends your email address to XposedOrNot to look for it in known data breaches.</p>
+          <input id="trust-email" type="email" placeholder="you@example.com" aria-describedby="email-info" autocomplete="off" required>
+          <button class="outline" type="submit" disabled>Check email</button>
+          <p role="status"></p>
+        </form>
+        <form id="password-lookup" autocomplete="off">
+          <h3><label for="trust-password">Has this password leaked?</label></h3>
+          <p id="password-info">Your password stays in this browser. Only the first five characters of its digital fingerprint go to Have I Been Pwned. Homecheck saves nothing you enter.</p>
+          <input id="trust-password" type="password" aria-describedby="password-info" autocomplete="off" spellcheck="false" required>
+          <button class="outline" type="submit" disabled>Check password</button>
+          <p role="status"></p>
+        </form>
+      </div>
+    </section>
     <div class="layout">
       <aside><h2>Your progress</h2><p id="count"></p><progress id="progress" aria-label="Completed checks"></progress><ol id="stages"></ol><button id="overview" class="outline">View all checks</button></aside>
       <section id="workspace" aria-label="Checkup cards" tabindex="-1"></section>
@@ -53,6 +79,6 @@
     <noscript>Enable JavaScript to use the guided cards and save your progress in this browser.</noscript>
   </main>
   <p id="announcement" class="sr" role="status"></p>
-  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. Automatic connection and clock checks request this same page once on arrival and when you retry. Optional lookups contact Google or Mozilla, Cloudflare, or ipify and Shodan only when selected. Homecheck keeps those results only in the open page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
+  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. Automatic connection and clock checks request this same page once on arrival and when you retry. Optional lookups contact Google or Mozilla, Cloudflare, or ipify and Shodan only when selected. The website, email and password forms contact their named providers only when submitted. Homecheck keeps those results only in the open page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
 </body>
 </html>
