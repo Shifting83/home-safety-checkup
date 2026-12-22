@@ -12,19 +12,26 @@
   <header><div class="wrap top"><span class="brand"><i aria-hidden="true">⌂</i>Homecheck</span><button id="privacy" class="quiet">Privacy</button></div></header>
   <main class="wrap">
     <section class="intro"><div><h1>Your home security checkup</h1><p>Work through one check at a time. Skip anything and come back to it later.</p></div><div class="house" aria-hidden="true"><i></i><b></b><span></span></div></section>
-    <details class="auto-panel" id="auto-panel">
-      <summary>Automatic checks <small>View results</small></summary>
-      <div class="auto-body">
-        <h2>This browser and connection</h2>
-        <dl aria-live="polite"><dt>Page protection</dt><dd id="protocol-result">Waiting…</dd><dt>Site reachability</dt><dd id="reach-result">Waiting…</dd><dt>Device clock</dt><dd id="clock-result">Waiting…</dd></dl>
-        <button class="outline" id="refresh-local">Check again</button> <span id="local-status" role="status"></span>
-        <h2>Optional internet checks</h2><p>Each button contacts the named service, which can see your public internet address. Results describe the connection you’re using, including any VPN or mobile network.</p>
+    <section class="auto-panel" aria-labelledby="auto-title">
+      <div class="auto-heading">
+        <h2 id="auto-title" tabindex="-1">Automatic checks</h2>
+        <div class="auto-tools"><span id="local-status" role="status"></span><button class="outline" id="refresh-local">Check again</button></div>
+      </div>
+      <dl class="auto-results" aria-live="polite">
+        <div><dt>Page connection</dt><dd id="protocol-result">Checking…</dd></div>
+        <div><dt>Site response</dt><dd id="reach-result">Checking…</dd></div>
+        <div><dt>Device clock</dt><dd id="clock-result">Checking…</dd></div>
+      </dl>
+      <details class="extra-checks">
+        <summary>Explore 3 optional checks</summary>
+        <p>These checks run only when you choose one. Each service can see your public internet address.</p>
+        <div class="optional-grid">
         <section><h3>Browser updates</h3><p>Compare the major version with Google or Mozilla’s published stable release.</p><button class="outline" id="browser-check">Compare browser version</button><p role="status" id="browser-result"></p></section>
         <section><h3>Malware-site filtering</h3><p>Try Cloudflare’s harmless test address to see how this browser handles it.</p><button class="outline" id="filter-check">Try filter test</button><p role="status" id="filter-result"></p></section>
         <section><h3>Public exposure record</h3><p>ipify identifies this connection’s public IPv4 address. Shodan looks up past observations for that address. If you use a VPN, the record may describe its exit server.</p><button class="outline" id="exposure-check">Look up my connection</button><p role="status" id="exposure-result"></p></section>
-        <p>Router settings, backups, and account protection still need your confirmation on the guided cards.</p>
-      </div>
-    </details>
+        </div>
+      </details>
+    </section>
     <div class="layout">
       <aside><h2>Your progress</h2><p id="count"></p><progress id="progress" aria-label="Completed checks"></progress><ol id="stages"></ol><button id="overview" class="outline">View all checks</button></aside>
       <section id="workspace" aria-label="Checkup cards" tabindex="-1"></section>

@@ -97,9 +97,7 @@ function renderCard(check) {
   byId('tool').before(renderHelp(check.id));
   if (check.tool === 'connection') {
     const control = button('View connection results', 'outline', () => {
-      const panel = byId('auto-panel');
-      panel.open = true;
-      panel.querySelector('summary').focus();
+      byId('auto-title').focus();
       checkConnection();
     });
     byId('tool').append(control);
