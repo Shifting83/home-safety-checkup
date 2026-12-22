@@ -1,4 +1,5 @@
 import { checks, stages } from './checks.js';
+import { guides } from './guides.js';
 
 const byId = id => document.getElementById(id);
 const storeKey = 'homecheck.progress.v1';
@@ -84,10 +85,33 @@ async function runConnection(control, result) {
   const https = location.protocol === 'https:' ? 'This page uses HTTPS.' : 'This page uses HTTP.';
   result.textContent = https + ' ' + reachable;
 }
+function renderHelp(id) {
+  const details = document.createElement('details');
+  details.className = 'howto';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Show me how';
+  details.append(summary);
+  for (const guide of guides[id]) {
+    const section = document.createElement('section');
+    const heading = document.createElement('h3');
+    heading.textContent = guide.title;
+    const instruction = document.createElement('p');
+    instruction.textContent = guide.text;
+    const resource = document.createElement('a');
+    resource.href = guide.url;
+    resource.target = '_blank';
+    resource.rel = 'noopener noreferrer';
+    resource.textContent = guide.label + ' ↗';
+    section.append(heading, instruction, resource);
+    details.append(section);
+  }
+  return details;
+}
 function renderCard(check) {
   const box = byId('workspace');
   const index = checks.indexOf(check);
   box.innerHTML = '<article class="card"><div class="cardhead"><span class="tag">' + stages[check.stage].name + '</span><span>Check ' + (index + 1) + ' of ' + checks.length + '</span></div><h2>' + check.title + '</h2><p class="why">' + check.why + '</p><ol class="instructions">' + check.steps.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="tool"></div><div class="finish"><strong>How you’ll know</strong><p>' + check.done + '</p></div><div id="actions"></div></article><div id="under"></div>';
+  byId('tool').before(renderHelp(check.id));
   if (check.tool === 'connection') {
     const result = document.createElement('p');
     result.setAttribute('role','status');
