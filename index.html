@@ -28,7 +28,14 @@
         <div class="optional-grid">
         <section><h3>Browser updates</h3><p>See how your browser version compares with the latest release from Google or Mozilla.</p><button class="outline" id="browser-check">Compare browser version</button><p role="status" id="browser-result"></p><details class="result-help"><summary>What does good look like?<span class="sr"> for browser updates</span></summary><p>The best confirmation is your browser’s own update screen saying you’re up to date. This check compares the first version number only. A work browser may receive updates on a different schedule.</p></details></section>
         <section><h3>Malware-site filtering</h3><p>Try Cloudflare’s harmless test address to see how this browser handles it.</p><button class="outline" id="filter-check">Try filter test</button><p role="status" id="filter-result"></p><details class="result-help"><summary>What does good look like?<span class="sr"> for malware-site filtering</span></summary><p>If you use a web filter, look for a blocked-test entry in its activity log or a block notice on its harmless test page. A failed connection alone leaves the result uncertain.</p></details></section>
-        <section><h3>Public exposure record</h3><p>ipify identifies this connection’s public IPv4 address. Shodan looks up past observations for that address. If you use a VPN, the record may describe its exit server.</p><button class="outline" id="exposure-check">Look up my connection</button><p role="status" id="exposure-result"></p><details class="result-help"><summary>What does good look like?<span class="sr"> for public exposure</span></summary><p>Ideally, only services you chose to share are reachable from the internet. This is an old observation that may belong to a shared address. If a result surprises you, review the remote-access card before changing settings.</p></details></section>
+        <section>
+          <h3>Public exposure record</h3>
+          <p>ipify finds your public internet address. Homecheck uses that address to look up Shodan’s past observations. If you use a VPN, the result may describe the VPN’s connection.</p>
+          <details class="result-help">
+            <summary>What is Shodan?</summary>
+            <p>Shodan keeps a searchable record of what devices have made visible on the internet. “1 service” means something answered at that address when Shodan checked, such as a web server. The record alone can’t tell you whether it’s still there or belongs to you.</p>
+          </details>
+          <button class="outline" id="exposure-check">Look up my connection</button><p role="status" id="exposure-result"></p><details class="result-help"><summary>What does good look like?<span class="sr"> for public exposure</span></summary><p>Ideally, only services you chose to share are reachable from the internet. This is an old observation that may belong to a shared address. If a result surprises you, review the remote-access card before changing settings.</p></details></section>
         </div>
       </details>
     </section>
