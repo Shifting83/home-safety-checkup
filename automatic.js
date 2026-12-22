@@ -1,7 +1,7 @@
 import { linkGlossaryTerms } from './glossary-links.js';
 // Local observations run on arrival. A visitor starts each external service separately.
 const get = id => document.getElementById(id);
-const unavailable = 'No clear result. Try again later or open “What does good look like?” for another way to check.';
+const unavailable = 'No clear result. Try again later or open “Why is this important?” for another way to check.';
 const options = {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'};
 
 async function request(url, extra = {}, read = response => response) {
