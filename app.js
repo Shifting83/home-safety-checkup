@@ -67,6 +67,10 @@ function renderSidebar(current) {
 }
 
 async function runConnection(control, result) {
+  if (location.protocol === 'file:') {
+    result.textContent = 'This copy is open as a local file. Open the hosted checkup to test a website connection.';
+    return;
+  }
   control.disabled = true;
   result.textContent = 'Checking…';
   const controller = new AbortController();

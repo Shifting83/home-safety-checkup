@@ -2,7 +2,7 @@
 
 A guided security checkup for a home network. Start with a phone update, protect your email, and try restoring a family photo. Twelve cards move from everyday tasks to Wi-Fi, recovery, and remote access.
 
-[Open the checkup](https://shifting83.github.io/home-safety-checkup/)
+To try the checkup, use the local instructions below or enable GitHub Pages for your copy.
 
 Each card explains why the check matters, gives practical steps, and describes what success looks like. Mark a card done or skip it for later. **View all checks** lets you revisit any card and change its status. Progress is reported as completed and skipped counts. The user confirms each task.
 
