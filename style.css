@@ -88,3 +88,6 @@
 .glossary dl > div:target { background: #e7eedb; border-left: 3px solid var(--accent); }
 .glossary dt { color: var(--ink); font-weight: 700; }
 .glossary dd { margin: 4px 0 0; line-height: 1.55; }
+
+.top .brand { color: inherit; text-decoration: none; }
+.top .brand:hover { text-decoration: underline; }

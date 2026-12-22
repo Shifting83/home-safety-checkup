@@ -1,3 +1,4 @@
+import { linkGlossaryTerms } from './glossary-links.js';
 // Local observations run on arrival. A visitor starts each external service separately.
 const get = id => document.getElementById(id);
 const unavailable = 'No clear result. Try again later or open “What does good look like?” for another way to check.';
@@ -26,15 +27,10 @@ function result(id, value) {
     const label = document.createElement('strong');
     label.textContent = 'Needs attention';
     element.replaceChildren(label, document.createTextNode(value.message));
-  } else if (id === 'exposure-result' && value.includes('Shodan')) {
-    const [before, after] = value.split('Shodan');
-    const term = document.createElement('a');
-    term.href = './glossary.html#shodan';
-    term.textContent = 'Shodan';
-    element.replaceChildren(before, term, after);
   } else {
     element.textContent = value;
   }
+  linkGlossaryTerms(element);
 }
 
 export async function checkConnection() {
@@ -128,5 +124,6 @@ for (const [id, check] of Object.entries({browser:browserVersion, exposure:publi
     finally { control.disabled = false; }
   });
 }
+linkGlossaryTerms(document.querySelector('.auto-panel'));
 get('refresh-local').addEventListener('click', checkConnection);
 checkConnection();
