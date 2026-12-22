@@ -1,6 +1,6 @@
 // Local observations run on arrival. A visitor starts each external service separately.
 const get = id => document.getElementById(id);
-const unavailable = 'Could not verify this check. Your browser, connection, or the service may have blocked the request.';
+const unavailable = 'No clear result. Try again later or open “What looks good?” for another way to check.';
 const options = {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'};
 
 async function request(url, extra = {}, read = response => response) {
@@ -22,8 +22,8 @@ export async function checkConnection() {
   if (control.disabled) return;
   control.disabled = true;
   const hosted = ['http:', 'https:'].includes(location.protocol);
-  result('protocol-result', location.protocol === 'https:' ? 'This page uses HTTPS. Traffic between your browser and this site is encrypted.' :
-    hosted ? 'This page uses HTTP. Use the HTTPS address for the published checkup.' : 'You opened a local copy.');
+  result('protocol-result', location.protocol === 'https:' ? 'Looks good. Your connection to this page is private (HTTPS).' :
+    hosted ? 'Use the HTTPS address. This connection is unencrypted.' : 'You opened a local copy.');
   result('reach-result', hosted ? 'Checking…' : 'Open the hosted site to check reachability.');
   result('clock-result', hosted ? 'Checking…' : 'No server time available in a local file.');
   try {
@@ -31,15 +31,15 @@ export async function checkConnection() {
     const started = performance.now();
     const response = await request('./index.html?time=' + Date.now(), {method:'HEAD', mode:'same-origin'});
     if (!response.ok) throw new Error('Site check unavailable');
-    result('reach-result', 'This site answered in about ' + Math.round(performance.now() - started) + ' ms.');
+    result('reach-result', 'Looks good. Homecheck answered in about ' + Math.round(performance.now() - started) + ' milliseconds.');
     const date = Date.parse(response.headers.get('Date'));
     const age = Number(response.headers.get('Age') || 0);
     if (!Number.isFinite(date) || !Number.isFinite(age) || age < 0) {
       result('clock-result', 'The server did not provide a usable time.');
     } else {
       const minutes = Math.abs(Date.now() - date - age * 1000) / 60000;
-      result('clock-result', minutes < 5 ? 'Your device and the site’s server agree within five minutes.' :
-        'The clocks differ by about ' + Math.round(minutes) + ' minutes. Check automatic date and time on your device.');
+      result('clock-result', minutes < 5 ? 'Looks good. Your clock is within five minutes of Homecheck’s clock.' :
+        'Check your clock. The times differ by about ' + Math.round(minutes) + ' minutes. Check automatic date and time on your device.');
     }
   } catch {
     result('reach-result', 'Could not confirm a response from this site. Try again when connected.');
@@ -61,7 +61,7 @@ async function browserVersion() {
   } else {
     const brand = navigator.userAgentData?.brands.find(item => item.brand === 'Google Chrome');
     const platform = {Windows:'win', macOS:'mac', Linux:'linux', Android:'android'}[navigator.userAgentData?.platform];
-    if (!brand || !platform) return 'Open your browser’s About or update screen. Automatic comparison supports Google Chrome on selected platforms and desktop Firefox.';
+    if (!brand || !platform) return 'Check manually. Open your browser’s update screen to see whether an update is available.';
     name = 'Chrome';
     installed = parseInt(brand.version, 10);
     const endpoint = 'https://versionhistory.googleapis.com/v1/chrome/platforms/' + platform + '/channels/stable/versions?pageSize=1&orderBy=version%20desc';
@@ -69,8 +69,10 @@ async function browserVersion() {
     published = parseInt(data.versions?.[0]?.version, 10);
   }
   if (!Number.isInteger(installed) || !Number.isInteger(published)) throw new Error('Missing version');
-  return name + ' reports major version ' + installed + '. The standard stable release lists ' + published + '. ' +
-    (installed < published ? 'Check your browser’s update screen. Managed or extended-support releases may follow a different schedule.' : 'Use the browser’s update screen to verify the latest patches.');
+  if (installed < published) {
+    return 'Check for an update. You have ' + name + ' ' + installed + '. The latest standard release is ' + published + '. Open the browser’s update screen to see what’s available for your device.';
+  }
+  return 'Your main version looks current. Open the browser’s update screen to check for smaller fixes.';
 }
 
 async function publicRecord() {
@@ -80,7 +82,7 @@ async function publicRecord() {
   if (data === null) return 'Shodan has no record for this public address. That leaves current exposure unknown.';
   if (data.ip !== ip || !Array.isArray(data.ports)) throw new Error('Invalid record');
   const count = data.ports.length;
-  return count ? 'Shodan recorded ' + count + (count === 1 ? ' service' : ' services') + ' at this address. This historical record can belong to a shared connection. Review what you intentionally share on the remote-access card.' :
+  return count ? 'Worth a look. Shodan previously recorded ' + count + (count === 1 ? ' service' : ' services') + ' at this address. This historical record can belong to a shared connection. Review what you intentionally share on the remote-access card.' :
     'Shodan lists no services for this address. Current exposure is still unknown.';
 }
 
@@ -89,10 +91,10 @@ async function filterCheck() {
   await probe('https://www.cloudflare.com/cdn-cgi/trace');
   try {
     await probe('https://malware.testcategory.com/');
-    return 'The browser received a response for the harmless test address. A filter can also return a block page. Check your provider’s filter settings to confirm coverage.';
+    return 'No clear result. The test site answered, but a filter’s block page also counts as an answer. Check your filter’s activity log.';
   } catch {
     await probe('https://www.cloudflare.com/cdn-cgi/trace');
-    return 'The harmless test address could not load while Cloudflare answered. A filter may be blocking it. This single test cannot confirm protection on other sites or devices.';
+    return 'Possibly blocked. The test address didn’t load while Cloudflare was reachable. Check your filter’s activity log to confirm why.';
   }
 }
 
