@@ -12,6 +12,18 @@
   <header><div class="wrap top"><a class="brand" href="./#menu" aria-label="Homecheck main menu"><i aria-hidden="true">⌂</i>Homecheck</a><nav aria-label="Site"><a class="site-link" href="./safe-practices.html">Safe practices</a><a class="site-link" href="./glossary.html">Glossary</a><button id="privacy" class="quiet">Privacy</button></nav></div></header>
   <main class="wrap">
     <section class="intro"><div><h1>Your home security checkup</h1><p>Work through one check at a time. Skip anything and come back to it later.</p></div><div class="house" aria-hidden="true"><i></i><b></b><span></span></div></section>
+    <section class="score-panel" id="score" aria-labelledby="score-title" hidden>
+      <div class="score-summary">
+        <h2 id="score-title">Your checkup score</h2>
+        <p class="score-total"><strong id="score-earned"></strong> / <span id="score-max"></span> points</p>
+        <div id="score-areas"></div>
+      </div>
+      <div class="score-next">
+        <h3 id="score-next-title">Best next steps</h3>
+        <div id="score-actions"></div>
+      </div>
+      <p class="score-note"><strong>What this score means.</strong> You earn points for guided checks you mark done. Automatic results and optional lookups earn no points. Even a full score can’t tell you whether your home network is secure.</p>
+    </section>
     <section class="auto-panel" aria-labelledby="auto-title">
       <div class="auto-heading">
         <h2 id="auto-title" tabindex="-1">Automatic checks</h2>

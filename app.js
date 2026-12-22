@@ -48,6 +48,45 @@ function mark(check, value) {
 }
 const status = id => ({done:'Done', skipped:'Skipped'})[state.answers[id]] || 'To do';
 
+function renderScore() {
+  const done = check => state.answers[check.id] === 'done';
+  const points = items => items.reduce((total, check) => total + check.points, 0);
+  byId('score-earned').textContent = points(checks.filter(done));
+  byId('score-max').textContent = points(checks);
+  byId('score-areas').replaceChildren(...stages.map((stage, index) => {
+    const items = checks.filter(check => check.stage === index);
+    const earned = points(items.filter(done));
+    const max = points(items);
+    const row = document.createElement('div');
+    row.className = 'score-area';
+    const label = document.createElement('span');
+    label.textContent = stage.topic;
+    const amount = document.createElement('small');
+    amount.textContent = earned + ' / ' + max;
+    const bar = document.createElement('progress');
+    bar.setAttribute('aria-label', stage.topic + ' points');
+    bar.max = max;
+    bar.value = earned;
+    row.append(label, amount, bar);
+    return row;
+  }));
+  const remaining = checks.filter(check => !done(check)).sort((a, b) => b.points - a.points);
+  const actions = byId('score-actions');
+  actions.replaceChildren();
+  byId('score-next-title').textContent = remaining.length ? 'Best next steps' : 'All ' + checks.length + ' checks complete';
+  if (!remaining.length) {
+    actions.textContent = 'You’ve earned every point. Revisit the checks when you replace a device or change an account.';
+  }
+  for (const check of remaining.slice(0, 3)) {
+    const action = button(check.title, 'score-action', () => openCard(check.id));
+    const gain = document.createElement('span');
+    gain.textContent = '+' + check.points + (check.points === 1 ? ' point' : ' points');
+    action.append(' ', gain);
+    actions.append(action);
+  }
+  byId('score').hidden = false;
+}
+
 function renderSidebar(current) {
   const done = checks.filter(check => state.answers[check.id] === 'done').length;
   const skipped = checks.filter(check => state.answers[check.id] === 'skipped').length;
@@ -94,7 +133,7 @@ function renderHelp(id) {
 function renderCard(check) {
   const box = byId('workspace');
   const index = checks.indexOf(check);
-  box.innerHTML = '<article class="card"><div class="cardhead"><span class="tag">' + stages[check.stage].name + '</span><span>Check ' + (index + 1) + ' of ' + checks.length + '</span></div><h2>' + check.title + '</h2><h3 class="why-title">Why this matters</h3><p class="why">' + check.why + '</p><ol class="instructions">' + check.steps.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="tool"></div><div class="finish"><strong>How you’ll know</strong><p>' + check.done + '</p></div><div id="actions"></div></article><div id="under"></div>';
+  box.innerHTML = '<article class="card"><div class="cardhead"><span class="tag">' + stages[check.stage].name + '</span><span>Check ' + (index + 1) + ' of ' + checks.length + ' · ' + check.points + (check.points === 1 ? ' point' : ' points') + '</span></div><h2>' + check.title + '</h2><h3 class="why-title">Why this matters</h3><p class="why">' + check.why + '</p><ol class="instructions">' + check.steps.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="tool"></div><div class="finish"><strong>How you’ll know</strong><p>' + check.done + '</p></div><div id="actions"></div></article><div id="under"></div>';
   byId('tool').before(renderHelp(check.id));
   linkGlossaryTerms(box.querySelector('.card'));
   if (check.tool === 'connection') {
@@ -147,6 +186,7 @@ function renderOverview() {
 }
 function render() {
   const current = checks.find(item => item.id === state.current);
+  renderScore();
   renderSidebar(current);
   if (current) renderCard(current); else renderOverview();
   if (!persistent) byId('count').append(' · Progress lasts for this visit only.');
