@@ -19,7 +19,18 @@
       </div>
       <dl class="auto-results" aria-live="polite">
         <div><dt>Page connection</dt><dd id="protocol-result">Checking…</dd><dd><details class="result-help"><summary>What does good look like?<span class="sr"> for page connection</span></summary><p>Look for HTTPS in the address of this page. It keeps what you send and receive private while it travels between your browser and Homecheck.</p></details></dd></div>
-        <div><dt>Site response</dt><dd id="reach-result">Checking…</dd><dd><details class="result-help"><summary>What does good look like?<span class="sr"> for site response</span></summary><p>Good means Homecheck answered. The number shows how long this one request took. Even a slow reply counts. There is no target speed for this check.</p></details></dd></div>
+        <div>
+          <dt>Site response</dt>
+          <dd id="reach-result">Checking…</dd>
+          <dd>
+            <ol class="response-scale" aria-label="Homecheck response time ranges">
+              <li data-level="quick"><strong>Quick</strong>Under 300 ms</li>
+              <li data-level="moderate"><strong>Moderate</strong>300–999 ms</li>
+              <li data-level="slow"><strong>Slow</strong>1,000+ ms</li>
+            </ol>
+            <details class="result-help"><summary>What does good look like?<span class="sr"> for site response</span></summary><p>Quick means this page answered in less than three tenths of a second. These are Homecheck’s rough speed ranges for one request. If a reply takes a second or longer, try Check again. The time can change with Wi-Fi, distance, or a busy site. This check measures speed only.</p></details>
+          </dd>
+        </div>
         <div><dt>Device clock</dt><dd id="clock-result">Checking…</dd><dd><details class="result-help"><summary>What does good look like?<span class="sr"> for device clock</span></summary><p>For this check, a difference under five minutes is close enough. If the clocks differ more, turn on automatic date and time in your device settings and check again.</p></details></dd></div>
       </dl>
       <details class="extra-checks">

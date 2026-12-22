@@ -40,6 +40,8 @@ export async function checkConnection() {
   const hosted = ['http:', 'https:'].includes(location.protocol);
   result('protocol-result', location.protocol === 'https:' ? 'Looks good. Your connection to this page is private (HTTPS).' :
     hosted ? needsAttention('Use the HTTPS address. This connection is unencrypted.') : 'You opened a local copy.');
+  const scale = document.querySelector('.response-scale');
+  scale.querySelector('[aria-current]')?.removeAttribute('aria-current');
   result('reach-result', hosted ? 'Checking…' : 'Open the hosted site to check reachability.');
   result('clock-result', hosted ? 'Checking…' : 'No server time available in a local file.');
   try {
@@ -47,7 +49,12 @@ export async function checkConnection() {
     const started = performance.now();
     const response = await request('./index.html?time=' + Date.now(), {method:'HEAD', mode:'same-origin'});
     if (!response.ok) throw new Error('Site check unavailable');
-    result('reach-result', 'Looks good. Homecheck answered in about ' + Math.round(performance.now() - started) + ' milliseconds.');
+    const elapsed = Math.round(performance.now() - started);
+    const level = elapsed < 300 ? 'quick' : elapsed < 1000 ? 'moderate' : 'slow';
+    const band = scale.querySelector('[data-level="' + level + '"]');
+    band.setAttribute('aria-current', 'true');
+    const label = band.querySelector('strong').textContent;
+    result('reach-result', label + ' response. Homecheck answered in ' + elapsed + ' milliseconds.');
     const date = Date.parse(response.headers.get('Date'));
     const age = Number(response.headers.get('Age') || 0);
     if (!Number.isFinite(date) || !Number.isFinite(age) || age < 0) {
