@@ -1,0 +1,25 @@
+# Homecheck
+
+A guided security checkup for a home network. Start with a phone update, protect your email, and try restoring a family photo. Twelve cards move from everyday tasks to Wi-Fi, recovery, and remote access.
+
+[Open the checkup](https://shifting83.github.io/home-safety-checkup/)
+
+Each card explains why the check matters, gives practical steps, and describes what success looks like. Mark a card done or skip it for later. **View all checks** lets you revisit any card and change its status. Progress is reported as completed and skipped counts. The user confirms each task.
+
+## Privacy and scope
+
+Progress is saved in local storage on the current browser. There are no accounts, analytics, external fonts, third-party scripts, or background tests. The optional connection check reports the page protocol and makes a request to the same site. It does not assess other devices, incoming connections, or overall network security. External references open on request.
+
+## Run locally
+
+From this directory, run:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/ in a browser. No build step or dependencies are required. For GitHub Pages, publish the root of the main branch.
+
+## Project
+
+This independent implementation was inspired by the home-security education concept in [Lock It Down](https://mikeiem.github.io/Lock-It-Down/). All interface code and card text here were written for Homecheck. The cards link to guidance from the FTC and CISA.

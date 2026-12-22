@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163e38">
+  <meta name="description" content="A guided home security checkup. Work through accounts, Wi-Fi, backups, and remote access one card at a time.">
+  <title>Homecheck · Your home security checkup</title>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#workspace">Skip to current step</a>
+  <header><div class="wrap top"><span class="brand"><i aria-hidden="true">⌂</i>Homecheck</span><button id="privacy" class="quiet">Privacy</button></div></header>
+  <main class="wrap">
+    <section class="intro"><div><h1>Your home security checkup</h1><p>Work through one check at a time. Skip anything and come back to it later.</p></div><div class="house" aria-hidden="true"><i></i><b></b><span></span></div></section>
+    <div class="layout">
+      <aside><h2>Your progress</h2><p id="count"></p><progress id="progress" aria-label="Completed checks"></progress><ol id="stages"></ol><button id="overview" class="outline">View all checks</button></aside>
+      <section id="workspace" aria-label="Checkup cards" tabindex="-1"></section>
+    </div>
+    <noscript>Enable JavaScript to use the guided cards and save your progress in this browser.</noscript>
+  </main>
+  <p id="announcement" class="sr" role="status"></p>
+  <dialog id="privacyDialog"><h2>Privacy &amp; progress</h2><p>Your answers and place in the guide stay in this browser. Clearing site data removes them. Private browsing may discard them when you leave.</p><p>There are no accounts or analytics. The optional connection check requests this same page. External guides open only when you select a link. Like any website, the host receives ordinary page requests.</p><button id="closeDialog" class="primary">Close</button></dialog>
+</body>
+</html>
