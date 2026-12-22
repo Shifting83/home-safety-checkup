@@ -80,3 +80,11 @@
   color: #791e2b;
 }
 .attention-result strong { display: block; margin-bottom: 2px; }
+
+.top .site-link { color: white; font-weight: 600; padding: 8px; }
+.glossary { max-width: 780px; padding-block: 36px; }
+.glossary dl { margin: 24px 0; }
+.glossary dl > div { padding: 16px; border-top: 1px solid var(--line); scroll-margin: 16px; }
+.glossary dl > div:target { background: #e7eedb; border-left: 3px solid var(--accent); }
+.glossary dt { color: var(--ink); font-weight: 700; }
+.glossary dd { margin: 4px 0 0; line-height: 1.55; }

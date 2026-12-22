@@ -26,6 +26,12 @@ function result(id, value) {
     const label = document.createElement('strong');
     label.textContent = 'Needs attention';
     element.replaceChildren(label, document.createTextNode(value.message));
+  } else if (id === 'exposure-result' && value.includes('Shodan')) {
+    const [before, after] = value.split('Shodan');
+    const term = document.createElement('a');
+    term.href = './glossary.html#shodan';
+    term.textContent = 'Shodan';
+    element.replaceChildren(before, term, after);
   } else {
     element.textContent = value;
   }

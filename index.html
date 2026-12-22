@@ -9,7 +9,7 @@
 </head>
 <body>
   <a class="skiplink" href="#workspace">Skip to current step</a>
-  <header><div class="wrap top"><span class="brand"><i aria-hidden="true">⌂</i>Homecheck</span><button id="privacy" class="quiet">Privacy</button></div></header>
+  <header><div class="wrap top"><span class="brand"><i aria-hidden="true">⌂</i>Homecheck</span><nav aria-label="Site"><a class="site-link" href="./glossary.html">Glossary</a><button id="privacy" class="quiet">Privacy</button></nav></div></header>
   <main class="wrap">
     <section class="intro"><div><h1>Your home security checkup</h1><p>Work through one check at a time. Skip anything and come back to it later.</p></div><div class="house" aria-hidden="true"><i></i><b></b><span></span></div></section>
     <section class="auto-panel" aria-labelledby="auto-title">
@@ -30,11 +30,7 @@
         <section><h3>Malware-site filtering</h3><p>Try Cloudflare’s harmless test address to see how this browser handles it.</p><button class="outline" id="filter-check">Try filter test</button><p role="status" id="filter-result"></p><details class="result-help"><summary>What does good look like?<span class="sr"> for malware-site filtering</span></summary><p>If you use a web filter, look for a blocked-test entry in its activity log or a block notice on its harmless test page. A failed connection alone leaves the result uncertain.</p></details></section>
         <section>
           <h3>Public exposure record</h3>
-          <p>ipify finds your public internet address. Homecheck uses that address to look up Shodan’s past observations. If you use a VPN, the result may describe the VPN’s connection.</p>
-          <details class="result-help">
-            <summary>What is Shodan?</summary>
-            <p>Shodan keeps a searchable record of what devices have made visible on the internet. “1 service” means something answered at that address when Shodan checked, such as a web server. The record alone can’t tell you whether it’s still there or belongs to you.</p>
-          </details>
+          <p><a href="./glossary.html#ipify">ipify</a> finds your public internet address. Homecheck uses that address to look up <a href="./glossary.html#shodan">Shodan</a>’s past observations. If you use a <a href="./glossary.html#vpn">VPN</a>, the result may describe the VPN’s connection.</p>
           <button class="outline" id="exposure-check">Look up my connection</button><p role="status" id="exposure-result"></p><details class="result-help"><summary>What does good look like?<span class="sr"> for public exposure</span></summary><p>Ideally, only services you chose to share are reachable from the internet. This is an old observation that may belong to a shared address. If a result surprises you, review the remote-access card before changing settings.</p></details></section>
         </div>
       </details>
