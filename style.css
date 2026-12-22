@@ -69,3 +69,14 @@
 }
 .result-help summary:hover { text-decoration: underline; }
 .result-help p { margin: 0; padding: 8px 12px; border-left: 2px solid var(--line); line-height: 1.5; color: var(--muted); }
+
+.auto-panel .attention-result {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-left: 4px solid #af3040;
+  border-radius: 4px;
+  background: #fff1f1;
+  color: #791e2b;
+}
+.attention-result strong { display: block; margin-bottom: 2px; }

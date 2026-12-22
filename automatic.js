@@ -15,7 +15,21 @@ function readJson(response) {
   if (!response.ok) throw new Error('Lookup unavailable');
   return response.json();
 }
-function result(id, value) { get(id).textContent = value; }
+function needsAttention(message) {
+  return { message, needsAttention: true };
+}
+
+function result(id, value) {
+  const element = get(id);
+  element.classList.toggle('attention-result', value.needsAttention === true);
+  if (value.needsAttention) {
+    const label = document.createElement('strong');
+    label.textContent = 'Needs attention';
+    element.replaceChildren(label, document.createTextNode(value.message));
+  } else {
+    element.textContent = value;
+  }
+}
 
 export async function checkConnection() {
   const control = get('refresh-local');
@@ -23,7 +37,7 @@ export async function checkConnection() {
   control.disabled = true;
   const hosted = ['http:', 'https:'].includes(location.protocol);
   result('protocol-result', location.protocol === 'https:' ? 'Looks good. Your connection to this page is private (HTTPS).' :
-    hosted ? 'Use the HTTPS address. This connection is unencrypted.' : 'You opened a local copy.');
+    hosted ? needsAttention('Use the HTTPS address. This connection is unencrypted.') : 'You opened a local copy.');
   result('reach-result', hosted ? 'Checking…' : 'Open the hosted site to check reachability.');
   result('clock-result', hosted ? 'Checking…' : 'No server time available in a local file.');
   try {
@@ -39,7 +53,7 @@ export async function checkConnection() {
     } else {
       const minutes = Math.abs(Date.now() - date - age * 1000) / 60000;
       result('clock-result', minutes < 5 ? 'Looks good. Your clock is within five minutes of Homecheck’s clock.' :
-        'Check your clock. The times differ by about ' + Math.round(minutes) + ' minutes. Check automatic date and time on your device.');
+        needsAttention('The clocks differ by about ' + Math.round(minutes) + ' minutes. Check automatic date and time on your device.'));
     }
   } catch {
     result('reach-result', 'Could not confirm a response from this site. Try again when connected.');
@@ -70,7 +84,7 @@ async function browserVersion() {
   }
   if (!Number.isInteger(installed) || !Number.isInteger(published)) throw new Error('Missing version');
   if (installed < published) {
-    return 'Check for an update. You have ' + name + ' ' + installed + '. The latest standard release is ' + published + '. Open the browser’s update screen to see what’s available for your device.';
+    return needsAttention('Check for an update. You have ' + name + ' ' + installed + '. The latest standard release is ' + published + '. Open the browser’s update screen to see what’s available for your device.');
   }
   return 'Your main version looks current. Open the browser’s update screen to check for smaller fixes.';
 }
