@@ -116,3 +116,17 @@
 .trust input { box-sizing: border-box; width: 100%; margin-top: auto; padding: 10px; border: 1px solid #82968a; border-radius: 6px; font: inherit; }
 .trust [role=status]:empty { display: none; }
 .trust .attention-result { color: #791e2b; background: #fff1f1; border-left: 4px solid #af3040; padding: 9px; }
+
+.trust .clear-result {
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent);
+  background: #eaf4e8;
+  color: #214f38;
+  overflow-wrap: anywhere;
+}
+.clear-result strong { display: block; margin-bottom: 4px; }
+.guide-intro { margin-top: 16px; line-height: 1.55; }
+@media (max-width: 560px) {
+  .top { height: auto; min-height: 68px; flex-wrap: wrap; padding-block: 8px; gap: 4px 12px; }
+  .top nav { display: flex; flex-wrap: wrap; align-items: center; }
+}

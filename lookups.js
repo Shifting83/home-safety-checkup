@@ -21,7 +21,10 @@ async function website(value) {
   if (addresses.some(record => record.data === '0.0.0.0')) {
     return {warning:true, text:'Flagged: the filter returned a blocked address for ' + host + '. Avoid opening the link.'};
   }
-  return {text:'No flag from Cloudflare for ' + host + '. A specific page on that domain could still be unsafe.'};
+  return {
+    clearDomain: true,
+    text: 'Cloudflare found no warning for ' + host + '. This check covers the domain only. A page on it could still be unsafe.'
+  };
 }
 
 async function email(value) {
@@ -55,20 +58,30 @@ for (const [id, check] of Object.entries({site:website, email, password})) {
   const buttons = form.querySelectorAll('button');
   const result = form.querySelector('[role=status]');
   for (const button of buttons) button.disabled = false;
-  form.addEventListener('input', () => { result.textContent = ''; result.classList.remove('attention-result'); });
+  form.addEventListener('input', () => { result.textContent = ''; result.classList.remove('attention-result', 'clear-result'); });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (input.readOnly) return;
     input.readOnly = true;
     for (const button of buttons) button.disabled = true;
-    result.classList.remove('attention-result');
+    result.classList.remove('attention-result', 'clear-result');
     result.textContent = 'Checking…';
     try {
       const pending = check(input.value);
       if (id === 'password') input.value = '';
       const answer = await pending;
       result.classList.toggle('attention-result', !!answer.warning);
-      result.textContent = answer.text;
+      if (answer.clearDomain) {
+        const heading = document.createElement('strong');
+        heading.textContent = 'This site appears safe in this check.';
+        const guide = document.createElement('a');
+        guide.href = './safe-practices.html';
+        guide.textContent = 'Follow safe browsing practices';
+        result.classList.add('clear-result');
+        result.replaceChildren(heading, answer.text + ' ', guide);
+      } else {
+        result.textContent = answer.text;
+      }
     } catch {
       result.textContent = 'Could not complete this check. Try again later.';
     } finally {
