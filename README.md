@@ -1,6 +1,6 @@
 # Homecheck
 
-A guided security checkup for a home network. Start with a phone update, protect your email, and try restoring a family photo. Twelve cards move from everyday tasks to Wi-Fi, recovery, and remote access.
+A guided security checkup for a home network. Start with a phone update, protect your email, and test a file restore from backup. Twelve cards move from everyday tasks to Wi-Fi, recovery, and remote access.
 
 To try the checkup, use the local instructions below or enable GitHub Pages for your copy.
 

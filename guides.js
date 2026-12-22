@@ -13,8 +13,8 @@ export const guides = {
     {title:'Chrome on Android', text:'Open Chrome settings and choose Google Password Manager. Run Password Checkup to find accounts that share a password.', label:'Use Google Password Manager in Chrome', url:'https://support.google.com/accounts/answer/95606?co=GENIE.Platform%3DAndroid&hl=en'}
   ],
   backup: [
-    {title:'Windows File History', text:'Find the folder that held the photo. Open its previous versions, pick a backup date, and use “Restore to…” to place a copy in a separate folder.', label:'Restore a file with File History', url:'https://support.microsoft.com/en-gb/windows/experience/backup-recovery/backup-and-restore-with-file-history'},
-    {title:'Mac Time Machine', text:'Connect your backup and use Time Machine to find an older copy. If asked about an existing file, keep both copies. Open the recovered photo to finish.', label:'Find and restore a Time Machine backup', url:'https://support.apple.com/guide/mac-help/restore-files-mh11422/mac'}
+    {title:'Windows File History', text:'Find the folder that held the file. Open its previous versions, pick a backup date, and use “Restore to…” to place a copy in a separate folder.', label:'Restore a file with File History', url:'https://support.microsoft.com/en-gb/windows/experience/backup-recovery/backup-and-restore-with-file-history'},
+    {title:'Mac Time Machine', text:'Connect your backup and use Time Machine to find an older copy. If asked about an existing file, keep both copies. Open the recovered copy and check its contents.', label:'Find and restore a Time Machine backup', url:'https://support.apple.com/guide/mac-help/restore-files-mh11422/mac'}
   ],
   wifi: [
     {title:'Find your Wi-Fi security mode', text:'In your router app, open Wi-Fi settings and look for Security or Encryption. On Google Nest Wifi, the guide below shows where to find WPA3. Other brands may use different labels.', label:'Find the WPA3 setting on Nest Wifi', url:'https://support.google.com/googlehome/answer/6309220?hl=en'}
